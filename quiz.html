@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="bg-animation">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968267.png">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png">
+<img src="https://cdn-icons-png.flaticon.com/512/6132/6132222.png">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png">
+<img src="https://cdn-icons-png.flaticon.com/512/4248/4248443.png">
+</div>
+
+<!-- Stable Background Images -->
+<div class="bg-static">
+<img class="html-img" src="https://cdn-icons-png.flaticon.com/512/732/732212.png">
+<img class="css-img" src="https://cdn-icons-png.flaticon.com/512/732/732190.png">
+<img class="java-img" src="https://cdn-icons-png.flaticon.com/512/226/226777.png">
+<img class="dbms-img" src="https://cdn-icons-png.flaticon.com/512/4248/4248443.png">
+</div>
+<div class="container" id="menu">
+
+<h2>Welcome <span id="player"></span> 👋</h2>
+
+<select id="subject">
+<option value="html">HTML</option>
+<option value="css">CSS</option>
+<option value="java">JAVA</option>
+<option value="java script">JAVA SCRIPT</option>
+<option value="c++">C++</option>
+</select>
+
+<select id="difficulty">
+<option value="easy">Easy</option>
+<option value="moderate">Moderate</option>
+<option value="difficult">Difficult</option>
+</select>
+
+<button onclick="startGame()">Start</button>
+
+</div>
+
+
+<div class="container hidden" id="quiz">
+
+<h3 id="question"></h3>
+<div id="options"></div>
+
+<div class="stats">
+   ⭐ Points: <span id="pointsDisplay"></span><br>
+   🔥 Streak: <span id="streakDisplay"></span>
+</div>
+
+<p id="result"></p>
+
+<button onclick="nextQuestion()">Next</button>
+
+</div>
+
+
+<div class="container hidden" id="scoreBox">
+<h2 id="finalScore"></h2>
+<button onclick="location.reload()">Restart</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
