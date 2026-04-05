@@ -27,7 +27,7 @@ let questions = {
 
 html:{
 easy:[
-{q:"HTML stands for?",options:["Hyper Tool","Hyper Text Markup Language","Home Text","Hyperlinks Tool"],answer:1},
+{q:"HTML stands for?",options:["Hyper Tool Marketing Language","Hyper Text Markup Language","Home Text Manual Language","Hyperlinks ManagingTool"],answer:1},
 {q:"Paragraph tag?",options:["<para>","<p>","<text>","<pg>"],answer:1},
 {q:"HTML file extension?",options:[".doc",".html",".ht",".web"],answer:1},
 {q:"Link tag?",options:["<a>","<link>","<href>","<url>"],answer:0},
@@ -262,17 +262,19 @@ function nextQuestion(){
 
 function endGame(){
 
-    updateDailyStreak();
-
     document.getElementById("quiz").classList.add("hidden");
     document.getElementById("scoreBox").classList.remove("hidden");
 
-    document.getElementById("finalScore").innerHTML =
-    `
-    🎯 Score: ${score} / ${currentQuestions.length}<br><br>
-    ⭐ Total Points: ${totalPoints}<br>
-    🔥 Daily Streak: ${streak} days
-    `;
+    document.getElementById("finalScore").innerText =
+        "Your Score: " + score + "/" + currentQuestions.length;
+
+    updateDailyStreak();
+
+    document.getElementById("totalPoints").innerText =
+        localStorage.getItem("totalPoints") || 0;
+
+    document.getElementById("dailyRewards").innerText =
+        (localStorage.getItem("streak") || 1) + " Days";
 }
 
 function updateDailyStreak(){
@@ -314,7 +316,7 @@ function loadStats(){
 
 window.onload = loadStats;
 
-/* ===== DAILY REWARD SYSTEM ===== */
+/* ===== DAILY REWARD + STREAK SYSTEM (FINAL) ===== */
 
 function checkDailyReward(){
 
@@ -323,32 +325,57 @@ function checkDailyReward(){
 
     let today = new Date().toDateString();
 
+    // show popup only if reward not claimed today
     if(lastClaim !== today){
+
         document.getElementById("dailyPopup").classList.remove("hidden");
+
         document.getElementById("streakText").innerText =
             "🔥 Streak: " + streak + " Days";
+
+        document.getElementById("rewardText").innerText =
+            "You earned +5 Points!";
     }
 }
+
+
+/* ---------- CLAIM REWARD ---------- */
 
 function claimReward(){
 
     let today = new Date().toDateString();
+    let lastClaim = localStorage.getItem("lastClaim");
 
     let streak = parseInt(localStorage.getItem("streak")) || 0;
-    let points = parseInt(localStorage.getItem("points")) || 0;
+    let totalPoints = parseInt(localStorage.getItem("totalPoints")) || 0;
 
-    streak++;
-    points += 10; // daily reward points
+    // check yesterday for streak continuity
+    let yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
 
+    if(lastClaim === yesterday.toDateString()){
+        streak++; // continue streak
+    } else {
+        streak = 1; // reset streak
+    }
+
+    // add reward points
+    totalPoints += 5;
+
+    // save data
     localStorage.setItem("streak", streak);
-    localStorage.setItem("points", points);
+    localStorage.setItem("totalPoints", totalPoints);
     localStorage.setItem("lastClaim", today);
 
-    alert("✅ Reward Claimed! +10 Points");
+    alert("✅ Reward Claimed! +5 Points");
 
     document.getElementById("dailyPopup").classList.add("hidden");
 }
 
+
+/* ---------- PAGE LOAD ---------- */
+
 window.onload = function(){
-    checkDailyReward();
+    loadStats();        // stats show karega
+    checkDailyReward(); // popup check karega
 };

@@ -27,11 +27,11 @@
 <h2>Welcome <span id="player"></span> 👋</h2>
 
 <select id="subject">
-<option value="html">HTML</option>
-<option value="css">CSS</option>
-<option value="java">JAVA</option>
-<option value="java script">JAVA SCRIPT</option>
-<option value="c++">C++</option>
+  <option value="html">HTML</option>
+  <option value="css">CSS</option>
+  <option value="javascript">JavaScript</option>
+  <option value="cpp">C++</option>
+  <option value="java">Java</option>
 </select>
 
 <select id="difficulty">
@@ -50,11 +50,6 @@
 <h3 id="question"></h3>
 <div id="options"></div>
 
-<div class="stats">
-   ⭐ Points: <span id="pointsDisplay"></span><br>
-   🔥 Streak: <span id="streakDisplay"></span>
-</div>
-
 <p id="result"></p>
 
 <button onclick="nextQuestion()">Next</button>
@@ -63,8 +58,18 @@
 
 
 <div class="container hidden" id="scoreBox">
+
 <h2 id="finalScore"></h2>
+
+<!-- FINAL STATS (ONLY HERE) -->
+<div class="stats">
+   <h3>🏆 Your Progress</h3>
+   ⭐ Total Points: <span id="pointsDisplay"></span><br>
+   🔥 Daily Streak: <span id="streakDisplay"></span>
+</div>
+
 <button onclick="location.reload()">Restart</button>
+
 </div>
 
 <script src="script.js"></script>
